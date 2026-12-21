@@ -51,7 +51,7 @@ index 4bbf860..826e4a9 100644
 
 - 补丁 2：`f823f93-p2-network-capacity.patch`（SHA-256 `02b483662aadd0f5aba2b0ad9d1dd138fc3e3a1a10e71e27a99b0a7ef3a18758`）
   - 修改文件：`backend/src/autoeval/resources/deployment_templates.py`
-  - 内容：`HARBOR_NETWORK_CAPACITY` 从 `128` 提高到 `512`。
+  - 内容：`HARBOR_NETWORK_CAPACITY` 从 `128` 提高到 `512`。**注意**这个只是临时硬编码，实际修改时需要找到一个方案能够自动获取真实的HARBOR_NETWORK_CAPACITY
   - 背景：目标节点 `90.90.122.24` 已占用 299 个 Docker 网络；上游模板容量 128 使预检得到 `network_available = max(0, 128 - 299) = 0`，阻塞 Pier 工具预检。提高后预检可用网络为 214，可容纳 32 并发。
   - 应用：已应用到构建目录，镜像 `autoeval-pier/platform-backend:f823f93-p2-arm64` = `sha256:afba6fd7fa25f989fc5a3203e55f18cda0ecc40168d941b24cfd61dba1c04984`，release `/opt/autoeval-pier-test/releases/f823f93-p2`。
 
